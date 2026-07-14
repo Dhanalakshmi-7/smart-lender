@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prediction Result - Smart Lender</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💳 Smart Lender</h1>
+    </header>
+
+    <div class="result-card {{ 'approved' if result.approved else 'rejected' }}">
+      {% if result.approved %}
+        <h2>✅ Loan Approved</h2>
+      {% else %}
+        <h2>❌ Loan Not Approved</h2>
+      {% endif %}
+      <p class="confidence">Model confidence: {{ result.confidence }}%</p>
+      <p class="model-used">Prediction by: {{ result.model_name }}</p>
+    </div>
+
+    <div class="summary">
+      <h3>Applicant Summary</h3>
+      <ul>
+        <li>Gender: {{ inputs.Gender }}</li>
+        <li>Married: {{ inputs.Married }}</li>
+        <li>Dependents: {{ inputs.Dependents }}</li>
+        <li>Education: {{ inputs.Education }}</li>
+        <li>Self Employed: {{ inputs.Self_Employed }}</li>
+        <li>Property Area: {{ inputs.Property_Area }}</li>
+        <li>Applicant Income: ₹{{ inputs.ApplicantIncome | int }}</li>
+        <li>Coapplicant Income: ₹{{ inputs.CoapplicantIncome | int }}</li>
+        <li>Loan Amount: ₹{{ inputs.LoanAmount | int }}k</li>
+        <li>Loan Term: {{ inputs.Loan_Amount_Term | int }} days</li>
+        <li>Credit History: {{ 'Good' if inputs.Credit_History == 1 else 'Poor' }}</li>
+      </ul>
+    </div>
+
+    <a href="/" class="btn-back">&larr; Try Another Application</a>
+  </div>
+</body>
+</html>

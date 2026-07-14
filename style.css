@@ -1,0 +1,92 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 40px;
+  width: 100%;
+  max-width: 640px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+header { text-align: center; margin-bottom: 28px; }
+header h1 { font-size: 28px; color: #203a43; }
+.subtitle { color: #666; margin-top: 4px; font-size: 14px; }
+.model-badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: #e8f4f8;
+  color: #205072;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field { display: flex; flex-direction: column; }
+.field label { font-size: 13px; color: #444; margin-bottom: 6px; font-weight: 600; }
+.field select, .field input {
+  padding: 10px 12px;
+  border: 1px solid #d5dae0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+}
+.field select:focus, .field input:focus { border-color: #2c5364; }
+
+.btn-predict {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #203a43;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-predict:hover { background: #0f2027; }
+
+.result-card {
+  text-align: center;
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.result-card.approved { background: #e6f7ec; border: 2px solid #34a853; }
+.result-card.rejected { background: #fdecea; border: 2px solid #e74c3c; }
+.result-card h2 { font-size: 24px; margin-bottom: 8px; }
+.confidence { font-size: 14px; color: #333; }
+.model-used { font-size: 12px; color: #777; margin-top: 4px; }
+
+.summary { background: #f8f9fa; border-radius: 10px; padding: 18px 22px; }
+.summary h3 { font-size: 15px; margin-bottom: 10px; color: #203a43; }
+.summary ul { list-style: none; }
+.summary li { font-size: 13.5px; padding: 4px 0; color: #444; border-bottom: 1px dashed #e0e0e0; }
+
+.btn-back {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: #2c5364;
+  font-weight: 600;
+  font-size: 14px;
+}
